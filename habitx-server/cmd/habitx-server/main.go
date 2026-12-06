@@ -199,6 +199,8 @@ func (s *server) listHabits(w http.ResponseWriter, r *http.Request) {
 		out = append(out, newHabitJSON(h))
 	}
 
+	console.log('habits:', out);
+
 	if err := json.NewEncoder(w).Encode(out); err != nil {
 		http.Error(w, "encoding fail", http.StatusInternalServerError)
 		return

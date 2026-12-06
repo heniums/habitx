@@ -5,8 +5,11 @@ import { MonoText } from './StyledText';
 import { Text, View } from './Themed';
 
 import Colors from '@/constants/Colors';
+import { useHabits } from '@/src/api/hooks';
 
-export default function EditScreenInfo({ path }: { path: string }) {
+export default function HabitsScreen({ path }: { path: string }) {
+  const habits = useHabits();
+  console.log('habits', habits);
   return (
     <View>
       <View style={styles.getStartedContainer}>
