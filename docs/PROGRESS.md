@@ -11,13 +11,13 @@ Template:
 **Next:** the single most important next action
 ```
 
-## 2026-11-26 — Phase 1 server-side complete (owner + AI, catch-up entry)
+## 2026-11-26 — Graceful shutdown + dedupe review (AI review, owner authored)
 
-**Shipped:** Server half of Phase 1, merged via PRs #1 and #2. docker-compose Postgres + goose wiring; owner hand-wrote `0001_habits.sql` (first hand-written migration); all five habit queries in `db/queries/habits.sql` feeding sqlc codegen; `internal/store` (pgxpool + sqlc; AI scaffold, owner integrated); full CRUD handlers — `GET|POST /habits`, `GET|PUT|DELETE /habits/{id}`, 201 on create; DB-backed integration tests via goose-as-library `TestDB` (owner-authored, isolated per-run database) + handler endpoint tests. This entry back-fills October→November sessions that were never logged.
+**Shipped:** owner rewrote `main()`: `http.Server` with `ReadHeaderTimeout`, `signal.NotifyContext` (SIGINT/SIGTERM), `ListenAndServe` in a goroutine with buffered `errCh`, `select` on `ctx.Done()` vs server death, `Shutdown` with fresh 10s-timeout context. Extracted `newHabitJSON` (4 copies → 1). Deleted dead nil-guard in `listHabits` (make'd `out` guarantees JSON `[]`). Decision: no `writeJSON` helper — duplication judged small enough; revisit at the 7th copy.
 
-**Learned:** struct tags take their quotes inside the backticks (`json:"name"`) — `go vet` catches the malformed grammar; POST creation answers 201 Created, not the default 200; goose can run as a library to give each test run its own database.
+**Learned:** goroutines/channels/select/defer; `log.Fatal` skips deferred cleanup; `ErrServerClosed` + buffered channel prevents goroutine leak on shutdown; context as a cancellable signal threaded through the call chain (`r.Context()` into every query); nil slice encodes as `null` but `make`'d empty slice as `[]`; shadowing a type name with a variable is legal but poor style.
 
-**Next:** mobile half of Phase 1 — TanStack Query hooks, create-habit form, FlatList on the habits tab. Then the accept test: create a habit on the phone, restart the server, habit survives.
+**Next:** mobile half of Phase 1 — TanStack Query hooks + create-habit form + FlatList against this API. (Optional 30-second cleanup: rename the `habitJSON` variable that shadows the type name.)
 
 ## 2026-10-01 — Phase 0 shipped (owner + AI)
 

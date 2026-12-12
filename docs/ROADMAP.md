@@ -26,7 +26,11 @@ Concepts: Go modules and toolchain - structs/methods - slices/maps - error value
 - [x] docker-compose runs Postgres
 - [x] Migration 0001 (habits) hand-written, applied via goose
 - [x] sqlc wired; all queries hand-written in `db/queries/`
+<<<<<<< HEAD
 - [ ] Habits CRUD endpoints behind a small store interface — handlers use concrete `*db.Queries`; consumer-defined interface deferred until handler-only tests need it
+=======
+- [x] Habits CRUD endpoints behind a small store interface
+>>>>>>> feat/initial-database-migrations
 - [x] Integration test against the docker Postgres
 - [ ] Mobile: TanStack Query hooks, create-habit form, FlatList, tab layout
 
